@@ -73,7 +73,7 @@ export class ReferralOperatorController {
   @Header("Cache-Control", "no-store")
   getProgram(
     @Param("organizationId") organizationId: string
-  ): Promise<ReferralProgram | null> {
+  ): Promise<{ program: ReferralProgram | null }> {
     return this.referrals.getProgram(parseRequest(uuidSchema, organizationId));
   }
 

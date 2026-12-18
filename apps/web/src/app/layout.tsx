@@ -3,6 +3,7 @@ import { brand } from "@platform/brand";
 import type { ReactNode } from "react";
 import { appearanceBootScript } from "../components/appearance/preferences";
 import { siteUrl } from "../lib/site";
+import { ReferralCapture } from "../components/referral/referral-capture";
 import { ClientTelemetry } from "../components/telemetry/client-telemetry";
 import { AnalyticsConsent } from "../components/consent/analytics-consent";
 import "@fontsource-variable/onest";
@@ -57,6 +58,7 @@ export default function RootLayout({
       <body>
         {children}
         <ClientTelemetry />
+        <ReferralCapture />
         <AnalyticsConsent />
       </body>
     </html>

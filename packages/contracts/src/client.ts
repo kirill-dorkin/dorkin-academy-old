@@ -305,6 +305,70 @@ export const clientOwnSubscriptionSchema = z.object({
   })
 });
 
+const referralPayoutStatus = z.enum(["requested", "paid", "rejected"]);
+
+export const clientOwnReferralSchema = z.object({
+  code: z.string().check(z.regex(/^[0-9a-f]{8}$/)),
+  program: z.nullable(
+    z.object({
+      active: z.boolean(),
+      commissionMinor: int(1),
+      currency,
+      maxPaidMonths: int(1, 120),
+      holdDays: int(0, 90),
+      minPayoutMinor: int(1)
+    })
+  ),
+  stats: z.object({
+    invited: int(0),
+    paying: int(0),
+    earnedMinor: z.int(),
+    pendingMinor: z.int(),
+    availableMinor: z.int(),
+    withdrawnMinor: z.int()
+  }),
+  payouts: z.array(
+    z.object({
+      id: uuid,
+      amountMinor: int(1),
+      currency,
+      status: referralPayoutStatus,
+      note: z.nullable(z.string()),
+      createdAt: isoDateTime,
+      resolvedAt: z.nullable(isoDateTime)
+    })
+  )
+});
+
+export const clientOperatorReferralProgramSchema = z.object({
+  program: z.nullable(
+    z.object({
+      active: z.boolean(),
+      commissionMinor: int(1),
+      currency,
+      maxPaidMonths: int(1, 120),
+      holdDays: int(0, 90),
+      minPayoutMinor: int(1)
+    })
+  )
+});
+
+export const clientOperatorReferralPayoutsSchema = z.object({
+  payouts: z.array(
+    z.object({
+      id: uuid,
+      amountMinor: int(1),
+      currency,
+      status: referralPayoutStatus,
+      note: z.nullable(z.string()),
+      createdAt: isoDateTime,
+      resolvedAt: z.nullable(isoDateTime),
+      userId: uuid,
+      details: z.string()
+    })
+  )
+});
+
 export const clientSubscriptionCheckoutSchema = z.object({
   paymentUrl: z.url({ protocol: /^https$/ })
 });

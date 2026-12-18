@@ -88,6 +88,10 @@ export const resolveReferralPayoutRequestSchema = z
   })
   .strict();
 
+export const operatorReferralProgramSchema = z.object({
+  program: referralProgramSchema.nullable()
+});
+
 export const operatorReferralPayoutSchema = referralPayoutSchema.extend({
   userId: uuidSchema,
   details: z.string()
@@ -97,6 +101,9 @@ export const operatorReferralPayoutsSchema = z.object({
   payouts: z.array(operatorReferralPayoutSchema)
 });
 
+export type OperatorReferralProgram = z.infer<
+  typeof operatorReferralProgramSchema
+>;
 export type ReferralProgram = z.infer<typeof referralProgramSchema>;
 export type PutReferralProgramRequest = z.infer<
   typeof putReferralProgramRequestSchema

@@ -30,7 +30,8 @@ const publicDestinations = [
 // in the menu (owner, 2026-11-06).
 const privateDestinations = [
   { href: "/me/learning", label: "Моё обучение" },
-  { href: "/me/subscription", label: "Подписка" }
+  { href: "/me/subscription", label: "Подписка" },
+  { href: "/me/referral", label: "Приглашай друзей" }
 ] as const;
 
 export function LearningNavigation({

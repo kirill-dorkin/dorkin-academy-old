@@ -128,10 +128,12 @@ export class ReferralApplicationService {
     );
   }
 
-  getProgram(organizationId: string): Promise<ReferralProgram | null> {
-    return this.manage(organizationId, (transaction) =>
-      this.referrals.findProgram(transaction, organizationId)
-    );
+  getProgram(
+    organizationId: string
+  ): Promise<{ program: ReferralProgram | null }> {
+    return this.manage(organizationId, async (transaction) => ({
+      program: await this.referrals.findProgram(transaction, organizationId)
+    }));
   }
 
   putProgram(
