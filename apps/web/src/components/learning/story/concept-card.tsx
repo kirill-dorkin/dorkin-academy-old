@@ -57,7 +57,15 @@ export function ConceptCard({ concept }: { concept: Concept }) {
                   language={concept.lang ?? "html"}
                 />
                 {concept.show ? (
-                  <div className={styles.preview}>
+                  <div
+                    className={
+                      // Console and database answers are dark; only a rendered page keeps the white frame.
+                      (concept.lang === "js" && !concept.page?.trim()) ||
+                      concept.lang === "sql"
+                        ? `${styles.preview} ${styles.previewDark}`
+                        : styles.preview
+                    }
+                  >
                     <span>
                       {concept.lang === "js"
                         ? "Так это работает"
