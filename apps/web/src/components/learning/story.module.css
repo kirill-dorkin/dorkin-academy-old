@@ -371,6 +371,13 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+.previewDark {
+  background: #0b0c0f;
+}
+.previewDark span {
+  background: #16181c;
+  color: #a1a1aa;
+}
 .preview iframe {
   display: block;
   flex: none;

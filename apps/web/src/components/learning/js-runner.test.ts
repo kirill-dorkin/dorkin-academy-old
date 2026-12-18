@@ -97,6 +97,24 @@ describe("checker isolation", () => {
 });
 
 describe("module examples", () => {
+  it("paints a console-only card example dark and keeps a page example white", () => {
+    const only = runnerDocument({
+      code: "1",
+      lang: "js",
+      mode: "preview",
+      token: "t"
+    });
+    expect(only).toContain("html,body{background:#1b1410;margin:0}");
+    const withPage = runnerDocument({
+      code: "1",
+      lang: "js",
+      mode: "preview",
+      token: "t",
+      page: "<p>x</p>"
+    });
+    expect(withPage).not.toContain("html,body{background");
+  });
+
   it("run as a module when asked, so concept cards may use top-level await", () => {
     expect(
       runnerDocument({

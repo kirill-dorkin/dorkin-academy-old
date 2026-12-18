@@ -214,7 +214,13 @@ export function runnerDocument({
   const tail =
     mode === "check" ? `<script>${checker(token, checks)}</script>` : "";
   if (lang === "js") {
-    return `<!doctype html><html><head>${head}<style>body{font:15px/1.5 system-ui,sans-serif;margin:8px;color:#2b1d14}</style></head><body>${page}<script${module ? ' type="module"' : ""}>${scriptText(guardLoops(code))}</script>${tail}</body></html>`;
+    // A card example with no page shows only the console, so the frame is dark edge to edge
+    // instead of a white strip above the console.
+    const consoleOnly = mode === "preview" && page.trim() === "";
+    const style = consoleOnly
+      ? "html,body{background:#1b1410;margin:0}"
+      : "body{font:15px/1.5 system-ui,sans-serif;margin:8px;color:#2b1d14}";
+    return `<!doctype html><html><head>${head}<style>${style}</style></head><body>${page}<script${module ? ' type="module"' : ""}>${scriptText(guardLoops(code))}</script>${tail}</body></html>`;
   }
   const guarded = code.replace(
     /(<script(?![^>]*\bsrc=)[^>]*>)([\s\S]*?)(<\/script>)/gi,
