@@ -218,6 +218,10 @@ export function StudioHome() {
                     ·{" "}
                     <Link href={`/studio/${selected.id}/feedback`}>
                       Отзывы учеников
+                    </Link>{" "}
+                    ·{" "}
+                    <Link href={`/studio/${selected.id}/referral`}>
+                      Рефералы и выплаты
                     </Link>
                   </p>
                   {!courses && !error && (

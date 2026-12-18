@@ -17,6 +17,9 @@ import {
   clientOAuthProvidersResponseSchema,
   clientOwnLearningListSchema,
   clientOwnSkillsSchema,
+  clientOwnReferralSchema,
+  clientOperatorReferralPayoutsSchema,
+  clientOperatorReferralProgramSchema,
   clientOwnSubscriptionSchema,
   clientPublicSubscriptionOffersSchema,
   clientSubscriptionCheckoutSchema,
@@ -28,6 +31,11 @@ import {
   ownLearningListSchema
 } from "./learner-learning";
 import { ownSkillsSchema } from "./own-skills";
+import {
+  operatorReferralPayoutsSchema,
+  operatorReferralProgramSchema,
+  ownReferralSchema
+} from "./referrals";
 import {
   ownSubscriptionSchema,
   publicSubscriptionOffersSchema,
@@ -421,6 +429,148 @@ const pairs: [
           },
           access: "free"
         }
+      }
+    ]
+  ],
+  [
+    "own referral",
+    ownReferralSchema,
+    clientOwnReferralSchema,
+    [
+      {
+        code: "0a1b2c3d",
+        program: null,
+        stats: {
+          invited: 0,
+          paying: 0,
+          earnedMinor: 0,
+          pendingMinor: 0,
+          availableMinor: 0,
+          withdrawnMinor: 0
+        },
+        payouts: []
+      },
+      {
+        code: "0a1b2c3d",
+        program: {
+          active: true,
+          commissionMinor: 50000,
+          currency: "KGS",
+          maxPaidMonths: 12,
+          holdDays: 14,
+          minPayoutMinor: 100000
+        },
+        stats: {
+          invited: 3,
+          paying: 2,
+          earnedMinor: 100000,
+          pendingMinor: 50000,
+          availableMinor: 50000,
+          withdrawnMinor: 0
+        },
+        payouts: [
+          {
+            id: "0195f3a0-0000-7000-8000-000000000003",
+            amountMinor: 50000,
+            currency: "KGS",
+            status: "requested",
+            note: null,
+            createdAt: "2026-12-18T00:00:00.000Z",
+            resolvedAt: null
+          }
+        ]
+      },
+      {
+        code: "XYZ",
+        program: null,
+        stats: {
+          invited: 0,
+          paying: 0,
+          earnedMinor: 0,
+          pendingMinor: 0,
+          availableMinor: 0,
+          withdrawnMinor: 0
+        },
+        payouts: []
+      },
+      {
+        code: "0a1b2c3d",
+        program: null,
+        stats: {
+          invited: -1,
+          paying: 0,
+          earnedMinor: 0,
+          pendingMinor: 0,
+          availableMinor: 0,
+          withdrawnMinor: 0
+        },
+        payouts: []
+      }
+    ]
+  ],
+  [
+    "operator referral program",
+    operatorReferralProgramSchema,
+    clientOperatorReferralProgramSchema,
+    [
+      { program: null },
+      {
+        program: {
+          active: false,
+          commissionMinor: 50000,
+          currency: "KGS",
+          maxPaidMonths: 12,
+          holdDays: 14,
+          minPayoutMinor: 100000
+        }
+      },
+      {
+        program: {
+          active: true,
+          commissionMinor: 0,
+          currency: "KGS",
+          maxPaidMonths: 12,
+          holdDays: 14,
+          minPayoutMinor: 100000
+        }
+      }
+    ]
+  ],
+  [
+    "operator referral payouts",
+    operatorReferralPayoutsSchema,
+    clientOperatorReferralPayoutsSchema,
+    [
+      { payouts: [] },
+      {
+        payouts: [
+          {
+            id: "0195f3a0-0000-7000-8000-000000000003",
+            amountMinor: 50000,
+            currency: "KGS",
+            status: "requested",
+            note: null,
+            createdAt: "2026-12-18T00:00:00.000Z",
+            resolvedAt: null,
+            userId: "0195f3a0-0000-7000-8000-000000000004",
+            details: "Айбек, +996 700 000 000"
+          }
+        ]
+      },
+      {
+        payouts: [
+          {
+            id: "0195f3a0-0000-7000-8000-000000000003",
+            amountMinor: 50000,
+            currency: "KGS",
+            status: "requested",
+            note: null,
+            createdAt: "2026-12-18T00:00:00.000Z",
+            resolvedAt: null,
+            userId: "not-a-uuid",
+            details: "x"
+          }
+        ]
       }
     ]
   ],

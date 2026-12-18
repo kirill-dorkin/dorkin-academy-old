@@ -24,6 +24,13 @@ import { SubscriptionCheckoutCommand } from "./application/subscription-checkout
 import { SubscriptionRepository } from "./application/subscription.repository";
 import { SubscriptionApplicationService } from "./application/subscription.service";
 import { PostgresSubscriptionRepository } from "./infrastructure/postgres-subscription.repository";
+import { ReferralRepository } from "./application/referral.repository";
+import { ReferralApplicationService } from "./application/referral.service";
+import { PostgresReferralRepository } from "./infrastructure/postgres-referral.repository";
+import {
+  OwnReferralController,
+  ReferralOperatorController
+} from "./referral.controller";
 import { OwnCatalogAccessController } from "./own-catalog-access.controller";
 import { SubscriptionPlanController } from "./subscription-plan.controller";
 
@@ -39,12 +46,19 @@ import { SubscriptionPlanController } from "./subscription-plan.controller";
     CommerceCatalogController,
     PurchaserPurchaseController,
     SubscriptionPlanController,
-    OwnCatalogAccessController
+    OwnCatalogAccessController,
+    OwnReferralController,
+    ReferralOperatorController
   ],
   providers: [
     CommerceApplicationService,
     PurchaserPurchaseApplicationService,
     SubscriptionApplicationService,
+    ReferralApplicationService,
+    {
+      provide: ReferralRepository,
+      useClass: PostgresReferralRepository
+    },
     {
       provide: CatalogAccessQuery,
       useExisting: SubscriptionApplicationService
